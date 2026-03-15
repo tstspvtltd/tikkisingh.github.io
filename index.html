@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tikki Singh</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f5f5f5;
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:18px;
+background:white;
+border-bottom:1px solid #ddd;
+position:relative;
+}
+
+.logo{
+font-size:34px;
+font-weight:bold;
+color:#ff6b00;
+}
+
+.search{
+width:40%;
+padding:10px;
+border-radius:25px;
+border:1px solid #ccc;
+}
+
+.nav a{
+margin-left:20px;
+text-decoration:none;
+font-weight:bold;
+color:black;
+cursor:pointer;
+}
+
+/* SEARCH RESULT DROPDOWN */
+
+#searchResult{
+position:absolute;
+top:65px;
+left:50%;
+transform:translateX(-50%);
+width:40%;
+background:white;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+display:none;
+z-index:1000;
+}
+
+#searchResult .item{
+padding:10px;
+border-bottom:1px solid #eee;
+}
+
+/* BANNER SLIDER */
+
+.banner{
+width:100%;
+height:220px;
+background-size:cover;
+background-position:center;
+animation:banner 20s infinite;
+}
+
+@keyframes banner{
+
+0%{background-image:url("https://images.unsplash.com/photo-1550547660-d9450f859349")}
+20%{background-image:url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092")}
+40%{background-image:url("https://images.unsplash.com/photo-1604908176997-125f25cc6f3d")}
+60%{background-image:url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1")}
+80%{background-image:url("https://images.unsplash.com/photo-1565299624946-b28f40a0ae38")}
+100%{background-image:url("https://images.unsplash.com/photo-1550547660-d9450f859349")}
+
+}
+
+/* MENU */
+
+.menu-title{
+padding:15px;
+font-size:24px;
+font-weight:bold;
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+padding:10px;
+}
+
+.menu-box{
+background:white;
+padding:8px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+cursor:pointer;
+font-size:12px;
+}
+
+.menu-box img{
+width:50px;
+margin-bottom:5px;
+}
+
+/* SLIDE MENU */
+
+#menuPanel{
+position:fixed;
+top:0;
+right:-100%;
+width:60%;
+height:100%;
+background:white;
+box-shadow:-5px 0 10px rgba(0,0,0,0.2);
+padding:20px;
+transition:0.4s;
+overflow:auto;
+z-index:999;
+}
+
+.close{
+position:absolute;
+top:15px;
+right:20px;
+font-size:28px;
+cursor:pointer;
+}
+
+.item{
+background:#fafafa;
+margin-bottom:10px;
+padding:12px;
+border-radius:8px;
+display:flex;
+justify-content:space-between;
+}
+
+/* BUTTON */
+
+button{
+background:#ff6b00;
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:6px;
+}
+
+/* CART */
+
+.cart{
+position:fixed;
+bottom:20px;
+right:20px;
+background:black;
+color:white;
+padding:12px 20px;
+border-radius:30px;
+z-index:2000;
+}
+
+/* POPUP */
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.popup-box{
+background:white;
+padding:30px;
+border-radius:10px;
+text-align:center;
+}
+
+/* SLIDER INFO PANEL */
+
+#infoBox{
+position:fixed;
+top:0;
+left:-100%;
+width:60%;
+height:100%;
+background:white;
+padding:20px;
+transition:0.4s;
+overflow:auto;
+z-index:1000;
+}
+
+.infoClose{
+position:absolute;
+top:10px;
+right:15px;
+font-size:24px;
+cursor:pointer;
+}
+
+/* FOUNDER */
+
+.founder{
+background:#222;
+color:white;
+padding:30px;
+margin-top:20px;
+}
+
+.item img {
+    width:40px;
+    height:40px;
+    border-radius:5px;
+    object-fit:cover; /* image distort नहीं होगी */
+    margin-right:10px;
+}
+
+@media only screen and (max-width: 768px){
+  
+  /* MENU BOX IMAGE छोटा करना */
+  .menu-box img{
+    width:35px;   /* desktop 50px → mobile 35px */
+    height:35px;
+  }
+
+  /* MENU BOX FONT छोटा करना */
+  .menu-box p{
+    font-size:10px;  /* desktop 12px → mobile 10px */
+  }
+
+  /* HEADER padding कम करना */
+  .header{
+    padding:10px;
+  }
+
+  /* SEARCH bar width mobile के हिसाब से */
+  .search{
+    width:90%;
+    padding:8px;
+  }
+
+  /* BANNER height mobile के लिए छोटा करना */
+  .banner{
+    height:140px; 
+  }
+
+  /* CART button छोटा करना */
+  .cart{
+    padding:8px 12px;
+    font-size:12px;
+    bottom:15px;
+    right:15px;
+  }
+
+  /* POPUP box width कम करना */
+  .popup-box{
+    width:90%;
+    padding:15px;
+  }
+
+  /* Founder section padding / font */
+  .founder{
+    padding:20px;
+    font-size:13px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="popup" id="popup">
+<div class="popup-box">
+<h2>Select Service</h2>
+<button onclick="start()">Delivery</button>
+<button onclick="start()">Dine-in / Takeaway</button>
+</div>
+</div>
+
+<div class="header">
+
+<div class="logo">Tikki Singh</div>
+
+<input class="search" placeholder="Search Menu" onkeyup="searchItem(this.value)">
+
+<div class="nav">
+<a onclick="showAbout()">About</a>
+<a onclick="showContact()">Contact</a>
+</div>
+
+</div>
+
+<div class="banner"></div>
+
+<div id="infoBox"></div>
+
+<div id="searchResult"></div>
+
+<div class="menu-title">OUR MENU</div>
+
+<div class="menu-grid">
+
+<div class="menu-box" onclick="openMainMenu('combos')"><img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png"><p>Legendary Combos & Thalis</p></div>
+<div class="menu-box" onclick="openMainMenu('curries')"><img src="https://cdn-icons-png.flaticon.com/512/5787/5787016.png"><p>Dil Se Desi Curries</p></div>
+<div class="menu-box" onclick="openMainMenu('paratha')"><img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png"><p>Punjabi Paratha Factory</p></div>
+<div class="menu-box" onclick="openMainMenu('dessert')"><img src="https://cdn-icons-png.flaticon.com/512/992/992754.png"><p>Bold Dessert</p></div>
+<div class="menu-box" onclick="openMainMenu('beverages')"><img src="https://cdn-icons-png.flaticon.com/512/1046/1046874.png"><p>Beverages & Coolers</p></div>
+<div class="menu-box" onclick="openMainMenu('dips')"><img src="https://cdn-icons-png.flaticon.com/512/590/590685.png"><p>Extra Dips</p></div>
+<div class="menu-box" onclick="openMainMenu('chaat')"><img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png"><p>Tikki & Chaat Magic</p></div>
+<div class="menu-box" onclick="openMainMenu('quick')"><img src="https://cdn-icons-png.flaticon.com/512/5787/5787016.png"><p>Quick Bites</p></div>
+<div class="menu-box" onclick="openMainMenu('burger')"><img src="https://cdn-icons-png.flaticon.com/512/2921/2921822.png"><p>Burger Fries</p></div>
+<div class="menu-box" onclick="openMainMenu('chatkara')"><img src="https://cdn-icons-png.flaticon.com/512/2921/2921822.png"><p>Chatkara Combos</p></div>
+<div class="menu-box" onclick="openMainMenu('chinese')"><img src="https://cdn-icons-png.flaticon.com/512/2718/2718224.png"><p>Chinese Corner</p></div>
+<div class="menu-box" onclick="openMainMenu('boldchinese')"><img src="https://cdn-icons-png.flaticon.com/512/2718/2718224.png"><p>Bold Chinese</p></div>
+<div class="menu-box" onclick="openMainMenu('momos')"><img src="https://cdn-icons-png.flaticon.com/512/5787/5787016.png"><p>Momos Mania</p></div>
+<div class="menu-box" onclick="openMainMenu('spring')"><img src="https://cdn-icons-png.flaticon.com/512/2718/2718224.png"><p>Spring Roll</p></div>
+
+</div>
+
+<div style="text-align:center;margin:20px">
+<button onclick="showFullMenu()">Explore Full Menu</button>
+</div>
+
+<div class="founder">
+
+<h2>Founder Of Tikki Singh</h2>
+
+Prince is the founder of Tikki Singh restaurant.  
+He started the restaurant with a passion for street food.  
+His idea was to combine Indian chaat with fast food.  
+Prince believes in bold flavours and quality taste.  
+Every item is created with creativity and care.  
+The restaurant focuses on hygiene and freshness.  
+Customers enjoy unique food combinations here.  
+Prince aims to provide quick service and great taste.  
+Tikki Singh continues to grow with customer support.  
+His vision is to make Tikki Singh a popular food brand.
+
+</div>
+
+<div id="menuPanel">
+<span class="close" onclick="closeMenu()">✖</span>
+<h2>Main Menu</h2>
+<div id="items"></div>
+</div>
+
+<div class="cart" onclick="order()">
+Cart (<span id="count">0</span>)
+</div>
+
+<script>
+
+let cart = [];
+
+let data = {
+
+combos:[
+{name:"Legendary Chole Bhature (2pc)",price:89,img:"https://images.unsplash.com/photo-1562059390-a761a084768e?auto=format&fit=crop&w=400&h=300"},
+{name:"Paneer Wale Chole Bhature (2pc)",price:119,img:"https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=400&h=300"},
+{name:"Puri Chole (2pc)",price:59,img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&h=300"},
+{name:"Yaadon Wala Chole Chawal",price:89,img:"https://images.unsplash.com/photo-1571091718767-18f70159fb47?auto=format&fit=crop&w=400&h=300"},
+{name:"Dal Makhni Rice Bowl",price:119,img:"https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=400&h=300"},
+{name:"Shahi Paneer Rice Bowl",price:149,img:"https://images.unsplash.com/photo-1603076264290-54c25c811bca?auto=format&fit=crop&w=400&h=300"},
+{name:"Tikki Singh Special Thali",price:189,img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=400&h=300"},
+{name:"Corporate Singh Thali",price:120,img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&h=300"}
+],
+
+curries:[
+{name:"Chatkara Chole (250ml)",price:49,img:"https://images.unsplash.com/photo-1572834100711-1f38f4bb1ee6?auto=format&fit=crop&w=400&h=300"},
+{name:"Chatkara Chole (500ml)",price:89,img:"https://images.unsplash.com/photo-1572834100711-1f38f4bb1ee6?auto=format&fit=crop&w=400&h=300"},
+{name:"Dal Makhni (250ml)",price:89,img:"https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=400&h=300"},
+{name:"Dal Makhni (500ml)",price:159,img:"https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=400&h=300"},
+{name:"Shahi Paneer (250ml)",price:109,img:"https://images.unsplash.com/photo-1603076264290-54c25c811bca?auto=format&fit=crop&w=400&h=300"},
+{name:"Shahi Paneer (500ml)",price:189,img:"https://images.unsplash.com/photo-1603076264290-54c25c811bca?auto=format&fit=crop&w=400&h=300"},
+{name:"Singh Da Steamed Rice",price:99,img:"https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=400&h=300"},
+{name:"Cool Raita",price:59,img:"https://images.unsplash.com/photo-1608755668600-0e85dd20a7cc?auto=format&fit=crop&w=400&h=300"}
+],
+
+dessert:[
+{name:"Desi Ghee Gajar Halwa",price:99,img:"https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=400&h=300"},
+{name:"Hot Gulab Jamun",price:30,img:"https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=400&h=300"},
+{name:"Walnut Brownie",price:79,img:"https://images.unsplash.com/photo-1617191511579-fd2b6712c8ad?auto=format&fit=crop&w=400&h=300"},
+{name:"Choco Lava Cake",price:69,img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&h=300"},
+{name:"Cup Cake",price:30,img:"https://images.unsplash.com/photo-1601924582971-7c749c1d0dbc?auto=format&fit=crop&w=400&h=300"},
+{name:"Chocolate Pastry",price:50,img:"https://images.unsplash.com/photo-1562440499-64c9a111f713?auto=format&fit=crop&w=400&h=300"},
+{name:"Butterscotch Pastry",price:50,img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&h=300"},
+{name:"Choco Truffle Cake (500g)",price:450,img:"https://images.unsplash.com/photo-1605475128023-16a3e0baf2bd?auto=format&fit=crop&w=400&h=300"}
+],
+
+paratha:[
+{name:"Desi Aloo Paratha",price:40,img:"https://images.unsplash.com/photo-1626078299034-56f9d8e16e03?auto=format&fit=crop&w=400&h=300"},
+{name:"Chatkara Aloo-Pyaz Paratha",price:70,img:"https://images.unsplash.com/photo-1626078299034-56f9d8e16e03?auto=format&fit=crop&w=400&h=300"},
+{name:"Pyaz Lover Paratha",price:80,img:"https://images.unsplash.com/photo-1626078299034-56f9d8e16e03?auto=format&fit=crop&w=400&h=300"},
+{name:"Gobhi Special Paratha",price:100,img:"https://images.unsplash.com/photo-1626078299034-56f9d8e16e03?auto=format&fit=crop&w=400&h=300"},
+{name:"Paneer Pyaz Singh Paratha",price:130,img:"https://images.unsplash.com/photo-1626078299034-56f9d8e16e03?auto=format&fit=crop&w=400&h=300"},
+{name:"Mix Magic Paratha",price:150,img:"https://images.unsplash.com/photo-1626078299034-56f9d8e16e03?auto=format&fit=crop&w=400&h=300"},
+{name:"Tawa Roti",price:15,img:"https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=400&h=300"},
+{name:"Butter Tawa Roti",price:18,img:"https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=400&h=300"},
+{name:"Tawa Paratha",price:25,img:"https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=400&h=300"},
+{name:"Amul Butter Chiplet",price:10,img:"https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=400&h=300"}
+],
+
+beverages:[
+{name:"Singh's Cold Coffee",price:80,img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&h=300"},
+{name:"Meethi Lassi Shot",price:60,img:"https://images.unsplash.com/photo-1551024709-8f23befc6c7f?auto=format&fit=crop&w=400&h=300"},
+{name:"Love Strawberry Shake",price:129,img:"https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=400&h=300"},
+{name:"Royal Black Current Shake",price:129,img:"https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=400&h=300"},
+{name:"Blue Lagoon Mocktail",price:129,img:"https://images.unsplash.com/photo-1582576619860-9cbe9c3e3c06?auto=format&fit=crop&w=400&h=300"},
+{name:"Fresh Virgin Mojito",price:99,img:"https://images.unsplash.com/photo-1582450871972-ab5ca641643d?auto=format&fit=crop&w=400&h=300"},
+{name:"Cutting Chai Shot",price:8,img:"https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&h=300"},
+{name:"Special Kulad Tea",price:30,img:"https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&h=300"},
+{name:"Hand Beaten Hot Coffee",price:59,img:"https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&h=300"},
+{name:"Soft Drink / Mineral Water",price:40,img:"https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&h=300"}
+],
+
+tikki_chaat:[
+{name:"Singh's Kurkuri Tikki (2pc)",price:79,img:"https://images.unsplash.com/photo-1562059390-a761a084768e?auto=format&fit=crop&w=400&h=300"},
+{name:"Agra Lachha Tikki Special",price:119,img:"https://images.unsplash.com/photo-1562059390-a761a084768e?auto=format&fit=crop&w=400&h=300"},
+{name:"Matar Tikki Chaat",price:149,img:"https://images.unsplash.com/photo-1562059390-a761a084768e?auto=format&fit=crop&w=400&h=300"},
+{name:"Dahi Bomb Blast Papdi",price:129,img:"https://images.unsplash.com/photo-1562059390-a761a084768e?auto=format&fit=crop&w=400&h=300"},
+{name:"Patakha Singh Samosa Chaat",price:89,img:"https://images.unsplash.com/photo-1562059390-a761a084768e?auto=format&fit=crop&w=400&h=300"},
+{name:"Matar Gol Gappa Shots",price:40,img:"https://images.unsplash.com/photo-1562059390-a761a084768e?auto=format&fit=crop&w=400&h=300"},
+{name:"Dahi Puri Bomb Shots",price:70,img:"https://images.unsplash.com/photo-1562059390-a761a084768e?auto=format&fit=crop&w=400&h=300"},
+{name:"Chatpata Sov Shots",price:60,img:"https://images.unsplash.com/photo-1562059390-a761a084768e?auto=format&fit=crop&w=400&h=300"}
+],
+
+quick_bites:[
+{name:"Singh Samosa",price:20,img:"https://images.unsplash.com/photo-1597063215531-62eea74a4a3a?auto=format&fit=crop&w=400&h=300"},
+{name:"Bread Pakora",price:30,img:"https://images.unsplash.com/photo-1597063215531-62eea74a4a3a?auto=format&fit=crop&w=400&h=300"},
+{name:"Mix Pakora Platter",price:50,img:"https://images.unsplash.com/photo-1597063215531-62eea74a4a3a?auto=format&fit=crop&w=400&h=300"},
+{name:"Mirchi Blast Pakora",price:30,img:"https://images.unsplash.com/photo-1597063215531-62eea74a4a3a?auto=format&fit=crop&w=400&h=300"},
+{name:"Hara Bhara Singh Kabab",price:99,img:"https://images.unsplash.com/photo-1597063215531-62eea74a4a3a?auto=format&fit=crop&w=400&h=300"},
+{name:"Dahi-e-Kabab Swag",price:169,img:"https://images.unsplash.com/photo-1597063215531-62eea74a4a3a?auto=format&fit=crop&w=400&h=300"},
+{name:"Potato Cheese Shots",price:69,img:"https://images.unsplash.com/photo-1597063215531-62eea74a4a3a?auto=format&fit=crop&w=400&h=300"}
+],
+
+burger_fries:[
+{name:"Tandoori Singh Burger",price:99,img:"https://images.unsplash.com/photo-1585155778210-6b88bb576a59?auto=format&fit=crop&w=400&h=300"},
+{name:"Tandoori Singh Maharaja Burger",price:169,img:"https://images.unsplash.com/photo-1585155778210-6b88bb576a59?auto=format&fit=crop&w=400&h=300"},
+{name:"Classic Singh Fries",price:69,img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&h=300"},
+{name:"Peri Peri Singh Fries",price:79,img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&h=300"},
+{name:"Loaded Tandoori Masala Fries",price:149,img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&h=300"},
+{name:"Veg Sandwich",price:40,img:"https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=400&h=300"},
+{name:"Chatkara Aloo Toast",price:80,img:"https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=400&h=300"},
+{name:"Ambala Paneer Toast",price:129,img:"https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=400&h=300"}
+],
+
+chatkara_combos:[
+{name:"Tikki Magic Combo",price:208,img:"https://images.unsplash.com/photo-1606788075761-0eb5f11f3080?auto=format&fit=crop&w=400&h=300"},
+{name:"Tandoori Burger Combo",price:179,img:"https://images.unsplash.com/photo-1606788075761-0eb5f11f3080?auto=format&fit=crop&w=400&h=300"},
+{name:"Paneer Toast Combo",price:209,img:"https://images.unsplash.com/photo-1606788075761-0eb5f11f3080?auto=format&fit=crop&w=400&h=300"}
+],
+
+chinese_corner:[
+{name:"Singh Style Fried Rice",price:149,img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&h=300"},
+{name:"Singh Style Hakka Noodles",price:149,img:"https://images.unsplash.com/photo-1597063215531-62eea74a4a3a?auto=format&fit=crop&w=400&h=300"},
+{name:"Chatkara Chilli Garlic Noodles",price:159,img:"https://images.unsplash.com/photo-1597063215531-62eea74a4a3a?auto=format&fit=crop&w=400&h=300"},
+{name:"Paneer Chilli Reloaded",price:199,img:"https://images.unsplash.com/photo-1597063215531-62eea74a4a3a?auto=format&fit=crop&w=400&h=300"},
+{name:"Manchurian Gravy Reloaded",price:179,img:"https://images.unsplash.com/photo-1597063215531-62eea74a4a3a?auto=format&fit=crop&w=400&h=300"}
+],
+
+bold_chinese:[
+{name:"Paneer Power Box",price:199,img:"https://images.unsplash.com/photo-1597063215531-62eea74a4a3a?auto=format&fit=crop&w=400&h=300"},
+{name:"Bold Manchurian Box",price:179,img:"https://images.unsplash.com/photo-1597063215531-62eea74a4a3a?auto=format&fit=crop&w=400&h=300"},
+{name:"Momos Basket (12pc)",price:199,img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=400&h=300"},
+{name:"Spring Roll Basket (12pc)",price:447,img:"https://images.unsplash.com/photo-1606788075761-0eb5f11f3080?auto=format&fit=crop&w=400&h=300"}
+]
+
+};
+
+// --- POPUP ---
+function start(){document.getElementById("popup").style.display="none"}
+
+// --- MENU PANEL ---
+function closeMenu(){document.getElementById("menuPanel").style.right="-100%"}
+function openMainMenu(cat){
+document.getElementById("menuPanel").style.right="0"
+let html=""
+data[cat].forEach(i=>{
+html+=`<div class="item"><div style="display:flex;align-items:center"><img src="${i.img}"><span>${i.name} - ₹${i.price}</span></div><button onclick="add('${i.name}',${i.price})">${getButtonText(i.name)}</button></div>`
+})
+document.getElementById("items").innerHTML=html
+}
+
+// --- FULL MENU ---
+function showFullMenu(){
+document.getElementById("menuPanel").style.right="0"
+let html=""
+Object.keys(data).forEach(cat=>{
+html+=`<h3 style="margin-top:20px">${cat.toUpperCase()}</h3>`
+data[cat].forEach(i=>{
+html+=`<div class="item"><div style="display:flex;align-items:center"><img src="${i.img}"><span>${i.name} - ₹${i.price}</span></div><button onclick="add('${i.name}',${i.price})">${getButtonText(i.name)}</button></div>`
+})
+})
+document.getElementById("items").innerHTML=html
+}
+
+// --- ADD / REMOVE ---
+function getButtonText(name){return cart.some(i=>i.name===name)?"REMOVE":"ADD"}
+function add(name,price){
+let index=cart.findIndex(i=>i.name===name)
+if(index===-1){cart.push({name,price})}else{cart.splice(index,1)}
+updateCartDisplay()
+}
+function updateCartDisplay(){
+document.getElementById("count").innerText=cart.length
+document.querySelectorAll('#items .item button').forEach(btn=>{
+let itemName=btn.parentElement.querySelector('span').innerText.split(' - ₹')[0]
+btn.innerText=cart.some(i=>i.name===itemName)?"REMOVE":"ADD"
+})
+}
+
+// --- SEARCH ---
+function searchItem(val){
+val=val.toLowerCase()
+if(val==""){document.getElementById("searchResult").style.display="none"; return;}
+let html=""
+Object.keys(data).forEach(cat=>{
+data[cat].forEach(i=>{
+if(i.name.toLowerCase().includes(val)){
+html+=`<div class="item"><span>${i.name} - ₹${i.price}</span><button onclick="add('${i.name}',${i.price})">${getButtonText(i.name)}</button></div>`
+}
+})
+})
+document.getElementById("searchResult").innerHTML=html
+document.getElementById("searchResult").style.display="block"
+}
+
+// --- WHATSAPP ORDER ---
+function order(){
+let text="New Order %0A%0A"
+let total=0
+cart.forEach(i=>{text+=i.name+" - ₹"+i.price+"%0A";total+=i.price})
+text+="%0ATotal ₹"+total
+window.open("https://wa.me/919717440035?text="+text)
+}
+
+// --- INFO PANEL ---
+function showAbout(){document.getElementById("infoBox").style.left="0";document.getElementById("infoBox").innerHTML=`<span class="infoClose" onclick="closeInfo()">✖</span><h2>About Tikki Singh</h2>Tikki Singh is a modern street food restaurant. We combine Indian chaat with fast food flavours. Our mission is to deliver bold taste and freshness. Every item is prepared with quality ingredients. We focus on hygiene and quick service. From tikki chaat to burgers and momos. Customers enjoy snacks meals and combos. Our chefs focus on flavour and presentation. We create memorable food experiences. Tikki Singh serves exciting street style food.`}
+function showContact(){document.getElementById("infoBox").style.left="0";document.getElementById("infoBox").innerHTML=`<span class="infoClose" onclick="closeInfo()">✖</span><h2>Contact</h2>Phone : +91 9717440035<br><br>Email : tikkisinghrestaurant@gmail.com<br><br>Address : Your Restaurant Location`}
+function closeInfo(){document.getElementById("infoBox").style.left="-100%"}
+
+</script>
+
+</body>
+</html>
