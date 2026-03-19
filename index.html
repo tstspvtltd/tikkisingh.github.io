@@ -30,6 +30,21 @@ font-weight:bold;
 color:#ff6b00;
 }
 
+.logo{
+display:flex;
+align-items:center;
+font-size:34px;
+font-weight:bold;
+color:#ff6b00;
+gap:10px;
+}
+
+.logo img{
+width:60px;
+height:60px;
+border-radius:5%;
+}
+
 .search{
 width:40%;
 padding:10px;
@@ -69,22 +84,38 @@ border-bottom:1px solid #eee;
 
 .banner{
 width:100%;
-height:220px;
-background-size:cover;
-background-position:center;
-animation:banner 20s infinite;
+height:500px;
+overflow:hidden;
+position:relative;
 }
 
-@keyframes banner{
-
-0%{background-image:url("https://images.unsplash.com/photo-1550547660-d9450f859349")}
-20%{background-image:url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092")}
-40%{background-image:url("https://images.unsplash.com/photo-1604908176997-125f25cc6f3d")}
-60%{background-image:url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1")}
-80%{background-image:url("https://images.unsplash.com/photo-1565299624946-b28f40a0ae38")}
-100%{background-image:url("https://images.unsplash.com/photo-1550547660-d9450f859349")}
-
+.banner img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
 }
+
+.slideBtn{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+background:rgba(0,0,0,0.5);
+color:white;
+border:none;
+font-size:22px;
+padding:8px 12px;
+cursor:pointer;
+}
+
+.prev{
+left:10px;
+}
+
+.next{
+right:10px;
+}
+
 
 /* MENU */
 
@@ -170,27 +201,6 @@ color:white;
 padding:12px 20px;
 border-radius:30px;
 z-index:2000;
-}
-
-/* POPUP */
-
-.popup{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:rgba(0,0,0,0.6);
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-.popup-box{
-background:white;
-padding:30px;
-border-radius:10px;
-text-align:center;
 }
 
 /* SLIDER INFO PANEL */
@@ -289,17 +299,12 @@ margin-top:20px;
 
 <body>
 
-<div class="popup" id="popup">
-<div class="popup-box">
-<h2>Select Service</h2>
-<button onclick="start()">Delivery</button>
-<button onclick="start()">Dine-in / Takeaway</button>
-</div>
-</div>
-
 <div class="header">
 
-<div class="logo">Tikki Singh</div>
+<div class="logo">
+<img src="https://i.postimg.cc/tCsLBcPN/1773642979432.png">
+TIKKI SINGH
+</div>
 
 <input class="search" placeholder="Search Menu" onkeyup="searchItem(this.value)">
 
@@ -310,9 +315,12 @@ margin-top:20px;
 
 </div>
 
-<div class="banner"></div>
+<div 
+class="banner">
+  <img id="bannerImg" src="https://i.postimg.cc/wv9XWBSY/hfffnfwefaefwaef.jpg">
+</div
 
-<div id="infoBox"></div>
+><div id="infoBox"></div>
 
 <div id="searchResult"></div>
 
@@ -345,16 +353,16 @@ margin-top:20px;
 
 <h2>Founder Of Tikki Singh</h2>
 
-Prince is the founder of Tikki Singh restaurant.  
-He started the restaurant with a passion for street food.  
-His idea was to combine Indian chaat with fast food.  
-Prince believes in bold flavours and quality taste.  
-Every item is created with creativity and care.  
-The restaurant focuses on hygiene and freshness.  
-Customers enjoy unique food combinations here.  
-Prince aims to provide quick service and great taste.  
-Tikki Singh continues to grow with customer support.  
-His vision is to make Tikki Singh a popular food brand.
+Tikki Singh is a growing food brand that started in the year 2024 with a vision to deliver bold flavors and quality street-style food.
+The brand was founded by Kamal Mehta and Ankita Singh Chauhan, who share a strong passion for food and customer satisfaction.
+Tikki Singh focuses on serving fresh, tasty, and high-quality dishes to every customer.
+The brand believes in maintaining proper hygiene and excellent food standards.
+Every dish is carefully prepared to ensure rich taste and a memorable food experience.
+The outlet is located behind Mall 51, Sector 51, Gurugram, making it convenient for customers to visit.
+Tikki Singh offers a friendly and welcoming environment for food lovers.
+Customers can easily connect with the brand through phone, email, and social media platforms.
+The brand is also building a strong digital presence through its website and social media channels.
+Tikki Singh aims to grow as a trusted and popular food brand in the coming years.
 
 </div>
 
@@ -488,9 +496,6 @@ bold_chinese:[
 
 };
 
-// --- POPUP ---
-function start(){document.getElementById("popup").style.display="none"}
-
 // --- MENU PANEL ---
 function closeMenu(){document.getElementById("menuPanel").style.right="-100%"}
 function openMainMenu(cat){
@@ -556,9 +561,148 @@ window.open("https://wa.me/919717440035?text="+text)
 }
 
 // --- INFO PANEL ---
-function showAbout(){document.getElementById("infoBox").style.left="0";document.getElementById("infoBox").innerHTML=`<span class="infoClose" onclick="closeInfo()">✖</span><h2>About Tikki Singh</h2>Tikki Singh is a modern street food restaurant. We combine Indian chaat with fast food flavours. Our mission is to deliver bold taste and freshness. Every item is prepared with quality ingredients. We focus on hygiene and quick service. From tikki chaat to burgers and momos. Customers enjoy snacks meals and combos. Our chefs focus on flavour and presentation. We create memorable food experiences. Tikki Singh serves exciting street style food.`}
-function showContact(){document.getElementById("infoBox").style.left="0";document.getElementById("infoBox").innerHTML=`<span class="infoClose" onclick="closeInfo()">✖</span><h2>Contact</h2>Phone : +91 9717440035<br><br>Email : tikkisinghrestaurant@gmail.com<br><br>Address : Your Restaurant Location`}
-function closeInfo(){document.getElementById("infoBox").style.left="-100%"}
+
+function showAbout(){
+document.getElementById("infoBox").style.left="0";
+document.getElementById("infoBox").innerHTML=`
+
+<span class="infoClose" onclick="closeInfo()">✖</span>
+<h2>About Tikki Singh</h2>
+
+<p>
+Tikki Singh is a growing food brand that started in the year 2024.
+The brand was founded by Kamal Mehta and Ankita Singh Chauhan.
+Both founders share a strong passion for food and customer satisfaction.
+Their goal is to provide bold flavors and delicious street style food.
+Tikki Singh focuses on quality, hygiene, and great taste.
+Customers can easily connect with the brand for information or support.
+The team of Tikki Singh is always ready to help customers.
+Customer satisfaction is always the main priority of the brand.
+People can contact the brand through phone, email, or social media.
+The brand believes in maintaining strong communication with customers.
+</p>
+
+<p>
+The outlet of Tikki Singh is located in Sector 51, Gurugram.
+It is situated behind Mall 51 which makes it easy to find.
+Customers can visit the outlet to enjoy fresh and tasty food.
+The outlet provides a friendly and welcoming environment.
+Visitors can experience bold flavors and unique food combinations.
+Customers can also contact Tikki Singh through phone numbers.
+The personal contact number is 9541130680.
+The outlet contact number is 9992888026.
+These numbers help customers connect directly with the team.
+People can call for information, orders, or general queries.
+</p>
+
+<p>
+The brand is also available through email communication.
+Customers can send messages to tikkisinghofficial@gmail.com.
+Email is useful for business inquiries and customer feedback.
+The team regularly checks messages and responds to customers.
+This helps maintain a strong relationship with the audience.
+Tikki Singh is also active on digital platforms.
+Customers can explore the brand through the website tikkisingh.com.
+The brand is available on Instagram, Facebook, and YouTube.
+The official handle is @TIKKISINGHOFFICIAL.
+People can follow the pages to get updates and offers.
+</p>
+
+<p>
+The team of Tikki Singh always welcomes customer feedback.
+Suggestions help the brand improve its services and menu.
+The brand values every customer who connects with it.
+Tikki Singh continues to grow with the support of its customers.
+</p>
+
+<p>
+Tikki Singh is an emerging food brand known for its bold flavors and unique taste experience.
+The brand focuses on delivering high-quality and delicious food to its customers.
+It was created with the vision of bringing a fresh food concept to the market.
+Every dish reflects passion, creativity, and quality.
+Tikki Singh aims to create memorable experiences for every customer.
+</p>
+
+<p>
+The company was founded by Kamal Mehta and Ankita Singh Chauhan.
+Both founders share a strong passion for food and innovation.
+They wanted to create a brand that people remember for taste.
+Customer satisfaction has always been their top priority.
+Their dedication drives the success of the brand.
+</p>
+
+<p>
+Tikki Singh combines traditional Indian flavors with modern food presentation.
+The brand believes food should be both tasty and visually appealing.
+Every recipe is prepared with proper care and attention.
+Fresh ingredients are always used in the kitchen.
+Quality and hygiene remain the main focus of the brand.
+</p>
+
+<p>
+The outlet of Tikki Singh is located behind Mall 51 in Sector 51 Gurugram.
+This location is convenient and easy for customers to reach.
+The outlet provides a clean and welcoming environment.
+Customers can enjoy food in a comfortable setting.
+The brand aims to create a friendly dining experience.
+</p>
+
+<p>
+Tikki Singh focuses on serving fresh and flavorful food every day.
+The team ensures that every order is prepared with care.
+Taste consistency is maintained in every dish served.
+Customers trust the brand for quality and service.
+The brand continues improving its menu regularly.
+</p>
+
+<p>
+Tikki Singh offers special deals and promotions.
+Customers can scan the QR code on the card.
+This gives access to exciting offers and updates.
+It also makes the ordering experience modern.
+Customers enjoy exclusive benefits through this.
+</p>
+
+`;
+}
+
+
+function showContact(){
+document.getElementById("infoBox").style.left="0";
+document.getElementById("infoBox").innerHTML=`
+
+<span class="infoClose" onclick="closeInfo()">✖</span>
+<h2>Contact Details</h2>
+
+<b>Co-Founders</b><br>
+Kamal Mehta<br>
+Ankita Singh Chauhan<br><br>
+
+<b>Phone Numbers</b><br>
+Personal: 9541130680<br>
+Outlet: 9992888026<br><br>
+
+<b>Email</b><br>
+tikkisinghofficial@gmail.com<br><br>
+
+<b>Address</b><br>
+Tikki Singh Outlet<br>
+Behind Mall 51, Sector-51<br>
+Gurugram, Haryana, India<br><br>
+
+<b>Website</b><br>
+tikkisingh.com<br><br>
+
+<b>Social Media</b><br>
+Instagram | Facebook | YouTube<br>
+@TIKKISINGHOFFICIAL
+
+`;
+}
+
+function closeInfo(){
+document.getElementById("infoBox").style.left="-100%"
+}
 
 </script>
 
