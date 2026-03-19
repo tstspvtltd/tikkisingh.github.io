@@ -8,8 +8,10 @@
 
 body{
 margin:0;
-font-family:Arial;
-background:#f5f5f5;
+font-family:'Poppins', Arial, sans-serif;
+
+/* 🌟 Light yellow background */
+background:#fff9db;
 }
 
 /* HEADER */
@@ -19,8 +21,13 @@ display:flex;
 align-items:center;
 justify-content:space-between;
 padding:18px;
-background:white;
-border-bottom:1px solid #ddd;
+
+/* 🌟 Yellow + Red gradient */
+background:linear-gradient(90deg, #fff3b0, #ffb3b3);
+
+/* 🌟 Soft shadow */
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+
 position:relative;
 }
 
@@ -33,10 +40,22 @@ color:#ff6b00;
 .logo{
 display:flex;
 align-items:center;
-font-size:34px;
-font-weight:bold;
-color:#ff6b00;
 gap:10px;
+
+font-size:34px;
+font-weight:800;
+
+/* 🌟 Stylish gradient text */
+background:linear-gradient(45deg, #ff3d00, #ff9100);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+/* 🌟 Stylish spacing */
+letter-spacing:2px;
+text-transform:uppercase;
+
+/* 🌟 glow effect */
+text-shadow:1px 1px 2px rgba(0,0,0,0.1);
 }
 
 .logo img{
@@ -49,7 +68,8 @@ border-radius:5%;
 width:40%;
 padding:10px;
 border-radius:25px;
-border:1px solid #ccc;
+border:1px solid #ffcc80;
+background:#fffdf5;
 }
 
 .nav a{
@@ -108,6 +128,53 @@ padding:8px 12px;
 cursor:pointer;
 }
 
+.popup-box{
+background:white;
+padding:25px;
+border-radius:15px;
+width:320px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+animation:popupFade 0.3s ease;
+}
+
+.popup-box h3{
+margin-top:0;
+text-align:center;
+}
+
+.popup-box input{
+width:100%;
+padding:10px;
+margin-bottom:12px;
+border-radius:8px;
+border:1px solid #ccc;
+outline:none;
+font-size:14px;
+}
+
+.popup-box input:focus{
+border-color:#ff6b00;
+}
+
+.popup-box button{
+width:100%;
+padding:10px;
+border-radius:8px;
+font-weight:bold;
+font-size:14px;
+}
+
+.cancel-btn{
+background:#eee;
+color:black;
+margin-top:8px;
+}
+
+@keyframes popupFade{
+from{transform:scale(0.8);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
 .prev{
 left:10px;
 }
@@ -133,18 +200,37 @@ padding:10px;
 }
 
 .menu-box{
-background:white;
-padding:8px;
-border-radius:10px;
+background:#ffe5e5; /* 🌟 light red */
+padding:10px;
+border-radius:12px;
 text-align:center;
-box-shadow:0 2px 6px rgba(0,0,0,0.1);
 cursor:pointer;
 font-size:12px;
+
+/* 🌟 soft shadow */
+box-shadow:0 3px 8px rgba(255,0,0,0.15);
+
+/* 🌟 smooth animation */
+transition:0.3s;
+}
+
+.order-btn{
+z-index:10;
 }
 
 .menu-box img{
 width:50px;
 margin-bottom:5px;
+}
+
+.menu-box:hover{
+background:#ffcccc; /* thoda dark red */
+transform:scale(1.05);
+}
+
+.menu-box p{
+color:#8b0000; /* dark red text */
+font-weight:bold;
 }
 
 /* SLIDE MENU */
@@ -155,8 +241,11 @@ top:0;
 right:-100%;
 width:60%;
 height:100%;
-background:white;
-box-shadow:-5px 0 10px rgba(0,0,0,0.2);
+
+/* 🌟 Light yellow theme */
+background:#fff8dc;
+
+box-shadow:-5px 0 15px rgba(0,0,0,0.2);
 padding:20px;
 transition:0.4s;
 overflow:auto;
@@ -172,12 +261,44 @@ cursor:pointer;
 }
 
 .item{
-background:#fafafa;
-margin-bottom:10px;
-padding:12px;
-border-radius:8px;
+background:linear-gradient(90deg, #fff, #fff3cd); /* 🌟 white + light yellow */
+margin-bottom:12px;
+padding:12px 14px;
+border-radius:12px;
+
 display:flex;
 justify-content:space-between;
+align-items:center;
+
+/* 🌟 premium shadow */
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+
+transition:0.3s;
+}
+
+.item:hover{
+transform:scale(1.02);
+background:linear-gradient(90deg, #fff3cd, #ffe8a1);
+}
+
+.item span{
+font-weight:600;
+color:#5c3d00; /* dark brown */
+}
+
+.item button{
+background:linear-gradient(45deg, #ff9800, #ff3d00);
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:20px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.item button:hover{
+transform:scale(1.1);
 }
 
 /* BUTTON */
@@ -196,11 +317,35 @@ border-radius:6px;
 position:fixed;
 bottom:20px;
 right:20px;
-background:black;
-color:white;
-padding:12px 20px;
-border-radius:30px;
+
+/* 🇮🇳 Tiranga gradient */
+background:linear-gradient(90deg, #ff9933, #ffffff, #138808);
+
+color:black;
+
+/* 🔥 bada size */
+padding:16px 28px;
+font-size:16px;
+font-weight:bold;
+
+border-radius:40px;
 z-index:2000;
+
+/* 🌟 shadow */
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+
+/* 🌟 animation */
+animation:cartMove 1s infinite alternate;
+cursor:pointer;
+}
+
+@keyframes cartMove{
+0%{transform:translateY(0);}
+100%{transform:translateY(-6px);}
+}
+
+.cart:hover{
+transform:scale(1.1);
 }
 
 /* SLIDER INFO PANEL */
@@ -229,10 +374,36 @@ cursor:pointer;
 /* FOUNDER */
 
 .founder{
-background:#222;
-color:white;
+/* 🌟 Light red + tiranga mix */
+background:linear-gradient(135deg, #ffe5e5, #fff, #e6ffe6);
+
+color:#4a0000; /* dark red text */
+
 padding:30px;
 margin-top:20px;
+border-radius:15px;
+
+/* 🌟 soft shadow */
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+
+/* 🌟 smooth animation */
+transition:0.3s;
+}
+
+.founder h2{
+color:#d32f2f; /* red heading */
+text-align:center;
+letter-spacing:1px;
+margin-bottom:15px;
+}
+
+.founder p{
+line-height:1.6;
+font-size:14px;
+}
+
+.founder:hover{
+transform:scale(1.01);
 }
 
 .item img {
@@ -286,6 +457,76 @@ margin-top:20px;
     padding:15px;
   }
 
+.order-btn{
+position:absolute;
+bottom:20px;
+right:20px;
+background:#ffcc00;
+color:black;
+font-weight:bold;
+padding:10px 18px;
+border-radius:8px;
+font-size:14px;
+cursor:pointer;
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+.order-btn:hover{
+background:#ffaa00;
+}
+
+/* ===== EXPLORE BUTTON GLOBAL ===== */
+.explore-btn{
+padding:14px 30px;
+font-size:16px;
+font-weight:bold;
+background:linear-gradient(45deg, #ff3d00, #ff9800);
+color:white;
+border:none;
+border-radius:30px;
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+cursor:pointer;
+transition:0.3s;
+}
+
+.explore-btn:hover{
+transform:scale(1.08);
+background:linear-gradient(45deg, #ff6b00, #ff3d00);
+}
+
+.explore-btn::after{
+content:" →";
+font-size:18px;
+}
+.explore-container{
+text-align:center;
+margin:25px 0;
+}
+
+.explore-btn{
+padding:14px 30px;
+font-size:16px;
+font-weight:bold;
+background:linear-gradient(45deg, #ff3d00, #ff9800);
+color:white;
+border:none;
+border-radius:30px;
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+cursor:pointer;
+transition:0.3s;
+}
+
+.explore-btn:hover{
+transform:scale(1.08);
+background:linear-gradient(45deg, #ff6b00, #ff3d00);
+}
+
+.explore-container{
+text-align:center;
+margin:25px 0;
+}
+
+
   /* Founder section padding / font */
   .founder{
     padding:20px;
@@ -315,12 +556,15 @@ TIKKI SINGH
 
 </div>
 
-<div 
-class="banner">
-  <img id="bannerImg" src="https://i.postimg.cc/wv9XWBSY/hfffnfwefaefwaef.jpg">
-</div
+<div class="banner" onclick="openForm()">
 
-><div id="infoBox"></div>
+  <img id="bannerImg" src="https://i.postimg.cc/wv9XWBSY/hfffnfwefaefwaef.jpg">
+
+  <button class="order-btn" onclick="event.stopPropagation(); orderNow()">ORDER NOW</button>
+
+</div> <!-- ✅ ye close add kiya -->
+
+<div id="infoBox"></div>
 
 <div id="searchResult"></div>
 
@@ -346,7 +590,7 @@ class="banner">
 </div>
 
 <div style="text-align:center;margin:20px">
-<button onclick="showFullMenu()">Explore Full Menu</button>
+<button class="explore-btn" onclick="showFullMenu()">Explore Full Menu</button>
 </div>
 
 <div class="founder">
@@ -374,6 +618,32 @@ Tikki Singh aims to grow as a trusted and popular food brand in the coming years
 
 <div class="cart" onclick="order()">
 Cart (<span id="count">0</span>)
+</div>
+
+<div id="orderForm" onclick="closeForm()" style="position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:5000;
+">
+
+<div class="popup-box" onclick="event.stopPropagation()">
+
+<h3>Tiffin Order</h3>
+
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Mobile Number">
+<input id="address" placeholder="Address">
+
+<button onclick="submitOrder()">Order Now</button>
+<button class="cancel-btn" onclick="closeForm()">Cancel</button>
+
+</div>
 </div>
 
 <script>
@@ -553,10 +823,22 @@ document.getElementById("searchResult").style.display="block"
 
 // --- WHATSAPP ORDER ---
 function order(){
+
+if(cart.length===0){
+alert("Cart empty hai bhai 😅");
+return;
+}
+
 let text="New Order %0A%0A"
 let total=0
-cart.forEach(i=>{text+=i.name+" - ₹"+i.price+"%0A";total+=i.price})
+
+cart.forEach(i=>{
+text+=i.name+" - ₹"+i.price+"%0A";
+total+=i.price
+})
+
 text+="%0ATotal ₹"+total
+
 window.open("https://wa.me/919717440035?text="+text)
 }
 
@@ -702,6 +984,47 @@ Instagram | Facebook | YouTube<br>
 
 function closeInfo(){
 document.getElementById("infoBox").style.left="-100%"
+}
+
+function orderNow(){
+
+  let phone = "919717440035"; // 👈 अपना WhatsApp number डाल
+
+  let message = "Hello Tikki Singh 👋,%0A%0AMujhe Tiffin Service order karna hai.%0APrice: ₹130%0A%0APlease confirm.";
+
+  let url = "https://wa.me/" + phone + "?text=" + message;
+
+  window.open(url, "_blank");
+}
+
+function openForm(){
+  document.getElementById("orderForm").style.display="flex";
+}
+
+function closeForm(){
+  document.getElementById("orderForm").style.display="none";
+}
+
+function submitOrder(){
+
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let address = document.getElementById("address").value;
+
+  if(name=="" || phone=="" || address==""){
+    alert("Bhai sab details fill kar 😅");
+    return;
+  }
+
+  let msg = "New Tiffin Order 👇%0A%0A";
+  msg += "Name: " + name + "%0A";
+  msg += "Phone: " + phone + "%0A";
+  msg += "Address: " + address + "%0A";
+  msg += "Price: ₹130%0A%0AConfirm karo.";
+
+  window.open("https://wa.me/919717440035?text="+msg);
+
+  closeForm();
 }
 
 </script>
